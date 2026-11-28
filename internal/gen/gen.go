@@ -12,12 +12,12 @@ package gen
 
 import (
 	"bufio"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"math/rand/v2"
-	"net/netip"
 
 	"github.com/parkerbroadnax/idgraph/internal/hashing"
 	"github.com/parkerbroadnax/idgraph/internal/ident"
@@ -207,23 +207,20 @@ func pickSegments(rng *rand.Rand) []Segment {
 
 // uniqueIP maps household index i to a distinct address in 10.0.0.0/8.
 func uniqueIP(i int) string {
-	return netip.AddrFrom4([4]byte{10, byte(i >> 16), byte(i >> 8), byte(i)}).String()
+	return fmt.Sprintf("10.%d.%d.%d", i>>16&0xff, i>>8&0xff, i&0xff)
 }
 
 // sharedIP maps pool index i to an address in the 100.64.0.0/10 CGNAT range,
 // which never overlaps with uniqueIP.
 func sharedIP(i int) string {
-	return netip.AddrFrom4([4]byte{100, 64 + byte(i>>16)&0x3f, byte(i >> 8), byte(i)}).String()
+	return fmt.Sprintf("100.%d.%d.%d", 64+i>>16&0x3f, i>>8&0xff, i&0xff)
 }
 
 // uuid returns a random RFC 4122 version-4 UUID string drawn from rng.
 func uuid(rng *rand.Rand) string {
 	var b [16]byte
-	hi, lo := rng.Uint64(), rng.Uint64()
-	for i := range 8 {
-		b[i] = byte(hi >> (56 - 8*i))
-		b[8+i] = byte(lo >> (56 - 8*i))
-	}
+	binary.BigEndian.PutUint64(b[0:8], rng.Uint64())
+	binary.BigEndian.PutUint64(b[8:16], rng.Uint64())
 	b[6] = b[6]&0x0f | 0x40 // version 4
 	b[8] = b[8]&0x3f | 0x80 // RFC 4122 variant
 	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
