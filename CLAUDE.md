@@ -17,21 +17,25 @@ in a code comment or in the "Design notes" section of `README.md`.
 ## Status
 - [x] Milestone 1: skeleton, go.mod, CI
 - [x] Milestone 2: synthetic generator and salted hashing (HMAC-SHA256)
-- [ ] Milestone 3: identity graph (union-find and ingest), next
-- [ ] Milestones 4–9: see `docs/OUTLINE.md`
+- [x] Milestone 3: identity graph (union-find, IP degree cap, ingest, evaluator)
+- [ ] Milestone 4: segment lookup endpoint, next
+- [ ] Milestones 5–9: see `docs/OUTLINE.md`
 
 ## Layout
 - `cmd/gen`: CLI that writes hashed households as JSONL
+- `cmd/ingest`: CLI that builds the graph from JSONL and scores accuracy
 - `internal/ident`: identifier types and normalization
 - `internal/hashing`: HMAC-SHA256 hasher (the salt is the key)
 - `internal/gen`: deterministic synthetic household generator
-- New packages from the outline (`graph`, `segments`, `freqcap`, `api`,
-  `metrics`) go under `internal/`.
+- `internal/graph`: union-find identity graph; Builder → immutable Graph
+- New packages from the outline (`segments`, `freqcap`, `api`, `metrics`)
+  go under `internal/`.
 
 ## Commands
 - `make ci`: vet, golangci-lint, race tests, gofmt check (what CI runs)
 - `make test`, `make lint`, `make bench`
 - `make gen`: writes `data/households.jsonl` (10k households, dev salt)
+- `make ingest`: runs `make gen`, then builds and scores the graph
 - `make golden`: regenerates golden files. Review the diff before
   committing it.
 

@@ -1,0 +1,8 @@
+{"household_id":"hh-A","identifiers":[{"type":"email","value":"e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"},{"type":"ctv","value":"c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"},{"type":"ip","value":"0101010101010101010101010101010101010101010101010101010101010101"}]}
+{"household_id":"hh-A","identifiers":[{"type":"ctv","value":"c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1"},{"type":"maid","value":"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"}]}
+{"household_id":"hh-B","identifiers":[{"type":"maid","value":"a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2"},{"type":"ip","value":"f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"}]}
+{"household_id":"hh-C","identifiers":[{"type":"email","value":"e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2"},{"type":"ip","value":"f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"}]}
+{"household_id":"hh-D","identifiers":[{"type":"ip","value":"f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"}]}
+{"household_id":"hh-E","identifiers":[{"type":"ip","value":"0303030303030303030303030303030303030303030303030303030303030303"}]}
+{"household_id":"hh-F","identifiers":[{"type":"email","value":"e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3"},{"type":"ip","value":"0404040404040404040404040404040404040404040404040404040404040404"}]}
+{"household_id":"hh-F","identifiers":[{"type":"maid","value":"a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"},{"type":"ip","value":"0404040404040404040404040404040404040404040404040404040404040404"}]}

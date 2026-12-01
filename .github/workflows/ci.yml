@@ -49,3 +49,6 @@ jobs:
         env:
           IDGRAPH_SALT: ci-only-salt-not-a-secret
         run: go run ./cmd/gen -n 1000 -out /tmp/households.jsonl && wc -l /tmp/households.jsonl
+
+      - name: smoke test ingest
+        run: go run ./cmd/ingest -in /tmp/households.jsonl

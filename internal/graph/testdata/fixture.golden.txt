@@ -1,0 +1,48 @@
+== max_ip_degree=0 ==
+stats: records=8 nodes=11 ips=4 shared_ips=4 clusters=5 largest=3
+hh-A   email:e1->c0  ctv:c1->c0  ip:01->shared_ip
+hh-A   ctv:c1->c0  maid:a1->c0
+hh-B   maid:a2->c1  ip:f1->shared_ip
+hh-C   email:e2->c2  ip:f1->shared_ip
+hh-D   ip:f1->shared_ip
+hh-E   ip:03->shared_ip
+hh-F   email:e3->c3  ip:04->shared_ip
+hh-F   maid:a3->c4  ip:04->shared_ip
+accuracy: households=6 exact=3 falsely_merged=0 split=1 unresolved=2 merged_clusters=0
+
+== max_ip_degree=1 ==
+stats: records=8 nodes=11 ips=4 shared_ips=2 clusters=6 largest=4
+hh-A   email:e1->c0  ctv:c1->c0  ip:01->c0
+hh-A   ctv:c1->c0  maid:a1->c0
+hh-B   maid:a2->c1  ip:f1->shared_ip
+hh-C   email:e2->c2  ip:f1->shared_ip
+hh-D   ip:f1->shared_ip
+hh-E   ip:03->c3
+hh-F   email:e3->c4  ip:04->shared_ip
+hh-F   maid:a3->c5  ip:04->shared_ip
+accuracy: households=6 exact=4 falsely_merged=0 split=1 unresolved=1 merged_clusters=0
+
+== max_ip_degree=2 ==
+stats: records=8 nodes=11 ips=4 shared_ips=1 clusters=5 largest=4
+hh-A   email:e1->c0  ctv:c1->c0  ip:01->c0
+hh-A   ctv:c1->c0  maid:a1->c0
+hh-B   maid:a2->c1  ip:f1->shared_ip
+hh-C   email:e2->c2  ip:f1->shared_ip
+hh-D   ip:f1->shared_ip
+hh-E   ip:03->c3
+hh-F   email:e3->c4  ip:04->c4
+hh-F   maid:a3->c4  ip:04->c4
+accuracy: households=6 exact=5 falsely_merged=0 split=0 unresolved=1 merged_clusters=0
+
+== max_ip_degree=100 ==
+stats: records=8 nodes=11 ips=4 shared_ips=0 clusters=4 largest=4
+hh-A   email:e1->c0  ctv:c1->c0  ip:01->c0
+hh-A   ctv:c1->c0  maid:a1->c0
+hh-B   maid:a2->c1  ip:f1->c1
+hh-C   email:e2->c1  ip:f1->c1
+hh-D   ip:f1->c1
+hh-E   ip:03->c2
+hh-F   email:e3->c3  ip:04->c3
+hh-F   maid:a3->c3  ip:04->c3
+accuracy: households=6 exact=3 falsely_merged=3 split=0 unresolved=0 merged_clusters=1
+
